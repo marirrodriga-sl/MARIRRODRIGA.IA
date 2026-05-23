@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Soluciones IA | MARIRRODRIGA I.A</title>
+    <meta name="description" content="Catálogo de automatizaciones y agentes inteligentes para optimizar la operativa de tu negocio. MARIRRODRIGA I.A">
+    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Background decorative grids & lights -->
+    <div class="glow-bg glow-bg-1"></div>
+    <div class="glow-bg glow-bg-2"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Header Navigation -->
+    <header class="site-header">
+        <div class="container header-container">
+            <div class="logo-area">
+                <span class="logo-dot"></span>
+                <span class="logo-text">MARIRRODRIGA <span class="violet-gradient-text">I.A</span></span>
+            </div>
+            <nav class="main-nav">
+                <a href="#catalogo" class="nav-link">Servicios</a>
+                <a href="#contacto" class="nav-link nav-btn-primary">Pide un Proyecto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-container">
+            <div class="badge-container">
+                <span class="hero-badge"><i data-lucide="sparkles"></i> Catálogo Exclusivo de Automatización</span>
+            </div>
+            <h1 class="hero-title">Automatiza tu negocio.<br><span class="violet-gradient-text">Libera tu tiempo.</span></h1>
+            <p class="hero-subtitle">Bocetos funcionales y servicios base diseñados para eliminar tareas repetitivas mediante Inteligencia Artificial y workflows eficientes.</p>
+            <div class="hero-arrows">
+                <a href="#catalogo" class="scroll-down-btn"><i data-lucide="chevron-down"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Catalog Section -->
+    <main id="catalogo" class="catalog-section">
+        <div class="container">
+            
+            <div class="section-title-wrapper">
+                <h2 class="section-title">Servicios Base Disponibles</h2>
+                <p class="section-desc">Selecciona un servicio para ver su explicación en vídeo y probar el simulador interactivo en tiempo real.</p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="services-grid">
+
+                <!-- Service 1: Asistentes Conversacionales -->
+                <div class="service-card" id="service-1">
+                    <div class="service-card-main">
+                        <!-- Left: Visual Illustration -->
+                        <div class="service-visual">
+                            <div class="illustration-s1">
+                                <div class="phone-mockup">
+                                    <div class="phone-notch"></div>
+                                    <div class="phone-screen-split">
+                                        <!-- Left Side: Voice Wave -->
+                                        <div class="split-half split-left">
+                                            <div class="wave-container">
+                                                <div class="wave-bar"></div>
+                                                <div class="wave-bar"></div>
+                                                <div class="wave-bar"></div>
+                                                <div class="wave-bar"></div>
+                                                <div class="wave-bar"></div>
+                                                <div class="wave-bar"></div>
+                                            </div>
+                                            <span class="split-label"><i data-lucide="mic"></i> Voz</span>
+                                        </div>
+                                        <!-- Right Side: Chat Mockup -->
+                                        <div class="split-half split-right">
+                                            <div class="chat-mini-bubbles">
+                                                <div class="mini-bubble bubble-in">¿Precios?</div>
+                                                <div class="mini-bubble bubble-out">¡Hola! Agenda...</div>
+                                            </div>
+                                            <span class="split-label"><i data-lucide="message-square"></i> Chat</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Right: Content & Copy -->
+                        <div class="service-content">
+                            <div class="service-badge">Voz & Texto</div>
+                            <h3 class="service-title">1. Asistentes y Agentes Conversacionales</h3>
+                            <p class="service-copy">Asistentes virtuales que no solo responden, sino que ejecutan. Atiende a tus clientes, resuelve dudas y agenda citas en automático, 24/7.</p>
+                            <button class="btn btn-expand" onclick="toggleService(1)">
+                                <span class="btn-text">Ver cómo funciona</span>
+                                <i data-lucide="chevron-down" class="btn-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Expandable Workspace Panel -->
+                    <div class="service-details-panel">
+                        <div class="panel-grid">
+                            <!-- Left: Video Mockup -->
+                            <div class="panel-col panel-video-area">
+                                <h4 class="panel-subtitle"><i data-lucide="play-circle"></i> Vídeo Explicativo: Mari Robot</h4>
+                                <div class="mock-video-player" onclick="playMockVideo(1)">
+                                    <div class="video-overlay" id="video-overlay-1">
+                                        <div class="play-btn"><i data-lucide="play"></i></div>
+                                        <p class="video-overlay-title">Mari Robot explica: Mitos y Herramientas del Agente</p>
+                                        <span class="video-duration">02:15</span>
+                                    </div>
+                                    <div class="video-content-simulation" id="video-sim-1">
+                                        <!-- Animated Script Slider / Storyboard -->
+                                        <div class="video-storyboard">
+                                            <div class="storyboard-slide active" data-time="0">
+                                                <span class="slide-scene">Escena 1/3: Mitos del Bot</span>
+                                                <p class="slide-script">"¡Hola! Soy Mari Robot. Olvídate del bot típico que solo dice 'No te entiendo'. Nuestros agentes tienen <strong>Tools</strong>. Pueden actuar por sí mismos."</p>
+                                            </div>
+                                            <div class="storyboard-slide" data-time="5">
+                                                <span class="slide-scene">Escena 2/3: Herramientas Conectadas</span>
+                                                <p class="slide-script">"Por ejemplo, si un cliente pide cita, el bot consulta la base de datos o Google Calendar en tiempo real, reserva el hueco y lo guarda en tu CRM de inmediato."</p>
+                                            </div>
+                                            <div class="storyboard-slide" data-time="10">
+                                                <span class="slide-scene">Escena 3/3: Prompt Maestro</span>
+                                                <p class="slide-script">"Configuramos un prompt maestro de personalidad. Un restaurante lo usará para reservas con humor, y un abogado para filtrar consultas serias automáticamente."</p>
+                                            </div>
+                                        </div>
+                                        <div class="video-controls">
+                                            <button class="video-btn-play"><i data-lucide="pause"></i></button>
+                                            <div class="video-progress-bar"><div class="video-progress-filled"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="video-script-footer">
+                                    <span class="script-tag">Temas clave:</span> Conexión CRM, Herramientas en tiempo real, Personalidad del prompt.
+                                </div>
+                            </div>
+                            
+                            <!-- Right: Zero-Friction Test Simulator -->
+                            <div class="panel-col panel-demo-area">
+                                <div class="panel-header-row">
+                                    <h4 class="panel-subtitle"><i data-lucide="rocket"></i> Demo Interactiva (Fricción Cero)</h4>
+                                    <div class="demo-selector-tabs">
+                                        <button class="demo-tab active" onclick="switchSubDemo(1, 'voz')"><i data-lucide="phone"></i> Voz</button>
+                                        <button class="demo-tab" onclick="switchSubDemo(1, 'telegram')"><i data-lucide="send"></i> Telegram</button>
+                                    </div>
+                                </div>
+
+                                <!-- Sub Demo Voice Call Mock -->
+                                <div class="sub-demo-container active" id="demo-1-voz">
+                                    <p class="demo-instructions">Llama al número ficticio abajo o simula una llamada interactiva para poner a prueba el agente conversacional:</p>
+                                    <div class="phone-call-card">
+                                        <div class="phone-number"><i data-lucide="phone-call"></i> +34 900 83 92 11</div>
+                                        <div class="phone-challenge">
+                                            <strong>Reto:</strong> Llama e intenta preguntarle qué servicios ofrecemos o intenta convencerle de que te haga un descuento especial.
+                                        </div>
+                                        <button class="btn btn-call-simulation" onclick="startSimulatedCall()">Simular Llamada en Web</button>
+                                    </div>
+                                    <div class="voice-call-screen" style="display: none;">
+                                        <div class="caller-avatar">
+                                            <div class="pulse-ring"></div>
+                                            <i data-lucide="user-cog"></i>
+                                        </div>
+                                        <div class="call-status">Conectando con Asistente...</div>
+                                        <div class="call-dialogue-box">
+                                            <p class="call-speech call-agent">"Hola, bienvenido a MARIRRODRIGA I.A. ¿En qué puedo ayudarte hoy?"</p>
+                                        </div>
+                                        <div class="call-user-options">
+                                            <button class="btn-voice-option" onclick="sendVoiceChoice(1)">¿Qué servicios ofrece vuestra agencia?</button>
+                                            <button class="btn-voice-option" onclick="sendVoiceChoice(2)">Quiero contratar el Asistente con un 50% de descuento</button>
+                                            <button class="btn-voice-option" onclick="sendVoiceChoice(3)">¿Tienen integración con mi CRM?</button>
+                                        </div>
+                                        <button class="btn btn-hangup" onclick="endSimulatedCall()"><i data-lucide="phone-off"></i> Colgar</button>
+                                    </div>
+                                </div>
+
+                                <!-- Sub Demo Telegram Text Mock -->
+                                <div class="sub-demo-container" id="demo-1-telegram">
+                                    <p class="demo-instructions">Explora una demostración de chat simulado con nuestro bot de Telegram de personalidad inteligente y algo sarcástica:</p>
+                                    <div class="telegram-chat-mock">
+                                        <div class="chat-header">
+                                            <div class="chat-avatar">MR</div>
+                                            <div class="chat-info">
+                                                <span class="chat-name">MariRobot_Agencia_Bot</span>
+                                                <span class="chat-status">en línea</span>
+                                            </div>
+                                        </div>
+                                        <div class="chat-messages" id="chat-messages-1">
+                                            <div class="msg-bubble bot">
+                                                ¡Hola! Bienvenido al bot oficial de demostración. Soy inteligente, ejecuto herramientas y tengo cero paciencia para el spam. ¿Qué quieres saber sobre nosotros?
+                                            </div>
+                                        </div>
+                                        <div class="chat-quick-actions">
+                                            <button class="quick-btn" onclick="sendTelegramMsg(1, '¿Qué sabéis hacer?')">¿Qué sabéis hacer?</button>
+                                            <button class="quick-btn" onclick="sendTelegramMsg(1, 'Cuéntame un chiste de programadores')">Cuéntame un chiste</button>
+                                            <button class="quick-btn" onclick="sendTelegramMsg(1, '¿Cuánto cuesta un bot?')">¿Cuánto cuesta un bot?</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2: Generación Automática de Facturas -->
+                <div class="service-card" id="service-2">
+                    <div class="service-card-main">
+                        <!-- Left: Visual Illustration -->
+                        <div class="service-visual">
+                            <div class="illustration-s2">
+                                <div class="invoice-box-visual">
+                                    <div class="msg-bubble-telegram-flat">
+                                        <i data-lucide="send" class="icon-tg"></i>
+                                        <span>Instalación fontanería, 150€ + IVA</span>
+                                    </div>
+                                    <div class="arrow-flow-horizontal"><i data-lucide="arrow-right-left"></i></div>
+                                    <div class="invoice-pdf-paper">
+                                        <div class="pdf-header">FACTURA</div>
+                                        <div class="pdf-line"></div>
+                                        <div class="pdf-line short"></div>
+                                        <div class="pdf-total">Total: 181.50€</div>
+                                        <div class="stamp-paid">PAGADO</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Right: Content & Copy -->
+                        <div class="service-content">
+                            <div class="service-badge">Gestión Rápida</div>
+                            <h3 class="service-title">2. Generación Automática de Facturas</h3>
+                            <p class="service-copy">Tus facturas listas en segundos. Cuéntale a nuestro sistema qué has vendido y recibe el PDF estructurado y listo para enviar.</p>
+                            <button class="btn btn-expand" onclick="toggleService(2)">
+                                <span class="btn-text">Ver cómo funciona</span>
+                                <i data-lucide="chevron-down" class="btn-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Expandable Workspace Panel -->
+                    <div class="service-details-panel">
+                        <div class="panel-grid">
+                            <!-- Left: Video Mockup -->
+                            <div class="panel-col panel-video-area">
+                                <h4 class="panel-subtitle"><i data-lucide="play-circle"></i> Vídeo Explicativo: Mari Robot</h4>
+                                <div class="mock-video-player" onclick="playMockVideo(2)">
+                                    <div class="video-overlay" id="video-overlay-2">
+                                        <div class="play-btn"><i data-lucide="play"></i></div>
+                                        <p class="video-overlay-title">Mari Robot explica: Creación de facturas con n8n y VeriFactu</p>
+                                        <span class="video-duration">01:50</span>
+                                    </div>
+                                    <div class="video-content-simulation" id="video-sim-2">
+                                        <div class="video-storyboard">
+                                            <div class="storyboard-slide active" data-time="0">
+                                                <span class="slide-scene">Escena 1/3: El día a día</span>
+                                                <p class="slide-script">"Imagina que acabas de salir de hacer un trabajo a un cliente. En vez de esperar a llegar a la oficina, abres Telegram desde el móvil..."</p>
+                                            </div>
+                                            <div class="storyboard-slide" data-time="5">
+                                                <span class="slide-scene">Escena 2/3: Envío por Telegram</span>
+                                                <p class="slide-script">"Envías un audio o un mensaje rápido: 'Reparación de fontanería a Juan Pérez, 150 euros más IVA'. Nuestro flujo en n8n procesa el texto en segundos."</p>
+                                            </div>
+                                            <div class="storyboard-slide" data-time="10">
+                                                <span class="slide-scene">Escena 3/3: Cálculo y Conectividad</span>
+                                                <p class="slide-script">"El sistema calcula impuestos, autogenera el PDF formal y, opcionalmente, lo envía a tu software contable cumpliendo con la normativa VeriFactu."</p>
+                                            </div>
+                                        </div>
+                                        <div class="video-controls">
+                                            <button class="video-btn-play"><i data-lucide="pause"></i></button>
+                                            <div class="video-progress-bar"><div class="video-progress-filled"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="video-script-footer">
+                                    <span class="script-tag">Temas clave:</span> Workflow n8n, Generación de PDFs inmediatos, Normativa legal.
+                                </div>
+                            </div>
+                            
+                            <!-- Right: Zero-Friction Test Simulator -->
+                            <div class="panel-col panel-demo-area">
+                                <h4 class="panel-subtitle"><i data-lucide="rocket"></i> Pruébalo Gratis en Tiempo Real</h4>
+                                <p class="demo-instructions">Escribe lo que has vendido en la caja de abajo y mira cómo el workflow extrae los datos y simula la factura:</p>
+                                
+                                <div class="invoice-simulator">
+                                    <div class="sim-input-row">
+                                        <input type="text" id="invoice-text-input" placeholder="Ej: He dado una consultoría de marketing a la empresa X por 300€ más IVA" value="Ayer di una consultoría de marketing a la empresa X por 300€">
+                                        <button class="btn btn-primary" onclick="simulateInvoiceGeneration()"><i data-lucide="refresh-cw"></i> Generar</button>
+                                    </div>
+                                    <div class="quick-examples">
+                                        <span class="example-label">Prueba con:</span>
+                                        <button class="badge-example" onclick="setInvoiceInput('Reparación eléctrica a Pedro Gómez por 85€')">Reparación 85€</button>
+                                        <button class="badge-example" onclick="setInvoiceInput('Desarrollo web de Landing Page a SL Inmobiliaria por 1200€ más IVA')">Web 1200€ + IVA</button>
+                                    </div>
+                                    
+                                    <!-- Result Invoice Container -->
+                                    <div class="invoice-result-box" id="invoice-result" style="display: none;">
+                                        <div class="result-processing">
+                                            <div class="spinner"></div>
+                                            <span>Procesando mensaje con n8n...</span>
+                                        </div>
+                                        <div class="result-success-invoice" style="display: none;">
+                                            <div class="success-header">
+                                                <i data-lucide="check-circle-2" class="icon-success"></i>
+                                                <div>
+                                                    <strong>¡Factura Generada!</strong>
+                                                    <span class="subtext-success">Recibida en tu chat en 2.3 segundos.</span>
+                                                </div>
+                                            </div>
+                                            <!-- Rendered Invoice Mockup -->
+                                            <div class="invoice-rendered-card">
+                                                <div class="invoice-rendered-header">
+                                                    <div>
+                                                        <span class="inv-agency">MARIRRODRIGA I.A</span>
+                                                        <span class="inv-num" id="inv-num-id">Nº FACTURA: #2026-0842</span>
+                                                    </div>
+                                                    <div class="inv-date">Fecha: 24/05/2026</div>
+                                                </div>
+                                                <div class="invoice-rendered-body">
+                                                    <div class="inv-row"><span class="lbl">Cliente:</span> <span class="val" id="inv-client">Empresa X</span></div>
+                                                    <div class="inv-row"><span class="lbl">Concepto:</span> <span class="val" id="inv-concept">Consultoría de marketing</span></div>
+                                                    <hr>
+                                                    <div class="inv-row"><span class="lbl">Base Imponible:</span> <span class="val" id="inv-base">300.00 €</span></div>
+                                                    <div class="inv-row"><span class="lbl">IVA (21%):</span> <span class="val" id="inv-tax">63.00 €</span></div>
+                                                    <div class="inv-row total-row"><span class="lbl">Total Factura:</span> <span class="val" id="inv-total">363.00 €</span></div>
+                                                </div>
+                                                <div class="invoice-footer-stamp">
+                                                    <div class="stamp">EMITIDA CON VERIFACTU</div>
+                                                </div>
+                                            </div>
+                                            <a class="btn btn-download-pdf" href="#" onclick="alert('Descarga simulada con éxito del PDF de la factura.'); return false;"><i data-lucide="download"></i> Descargar PDF</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3: Gestión Documental y Clasificación -->
+                <div class="service-card" id="service-3">
+                    <div class="service-card-main">
+                        <!-- Left: Visual Illustration -->
+                        <div class="service-visual">
+                            <div class="illustration-s3">
+                                <div class="funnel-container">
+                                    <div class="funnel-top">
+                                        <div class="dirty-doc doc-1"><i data-lucide="mail"></i> Email Largo</div>
+                                        <div class="dirty-doc doc-2"><i data-lucide="file-text"></i> PDF Denso</div>
+                                    </div>
+                                    <div class="funnel-neck">
+                                        <div class="filter-glow"></div>
+                                    </div>
+                                    <div class="funnel-bottom">
+                                        <div class="clean-folder"><i data-lucide="folder-key"></i> Clasificado</div>
+                                        <div class="clean-db"><i data-lucide="database"></i> Notion / Sheets</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Right: Content & Copy -->
+                        <div class="service-content">
+                            <div class="service-badge">Orden Inteligente</div>
+                            <h3 class="service-title">3. Gestión Documental y Clasificación de Correos</h3>
+                            <p class="service-copy">Tu oficina sin papeles ni bandejas de entrada colapsadas. Extraemos los datos clave de tus PDFs y filtramos tu correo por ti.</p>
+                            <button class="btn btn-expand" onclick="toggleService(3)">
+                                <span class="btn-text">Ver cómo funciona</span>
+                                <i data-lucide="chevron-down" class="btn-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Expandable Workspace Panel -->
+                    <div class="service-details-panel">
+                        <div class="panel-grid">
+                            <!-- Left: Video Mockup -->
+                            <div class="panel-col panel-video-area">
+                                <h4 class="panel-subtitle"><i data-lucide="play-circle"></i> Vídeo Explicativo: Mari Robot</h4>
+                                <div class="mock-video-player" onclick="playMockVideo(3)">
+                                    <div class="video-overlay" id="video-overlay-3">
+                                        <div class="play-btn"><i data-lucide="play"></i></div>
+                                        <p class="video-overlay-title">Mari Robot explica: Extracción de datos y Notion CRM</p>
+                                        <span class="video-duration">02:00</span>
+                                    </div>
+                                    <div class="video-content-simulation" id="video-sim-3">
+                                        <div class="video-storyboard">
+                                            <div class="storyboard-slide active" data-time="0">
+                                                <span class="slide-scene">Escena 1/3: Pérdida de tiempo</span>
+                                                <p class="slide-script">"¿Pasas horas leyendo PDFs de 50 páginas o respondiendo correos repetitivos de soporte? Eso es ineficiente. La IA lee y entiende el contexto completo en milisegundos."</p>
+                                            </div>
+                                            <div class="storyboard-slide" data-time="5">
+                                                <span class="slide-scene">Escena 2/3: Extracción</span>
+                                                <p class="slide-script">"La IA extrae datos clave: fechas de vencimiento, importes, nombres de clientes, y los organiza directamente en tablas estructuradas de Notion o Google Sheets."</p>
+                                            </div>
+                                            <div class="storyboard-slide" data-time="10">
+                                                <span class="slide-scene">Escena 3/3: Auto-respuestas</span>
+                                                <p class="slide-script">"Además, clasifica el correo entrante por prioridad (Urgente, Reclamación, Venta) y redacta borradores de respuesta que solo tienes que revisar y enviar."</p>
+                                            </div>
+                                        </div>
+                                        <div class="video-controls">
+                                            <button class="video-btn-play"><i data-lucide="pause"></i></button>
+                                            <div class="video-progress-bar"><div class="video-progress-filled"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="video-script-footer">
+                                    <span class="script-tag">Temas clave:</span> Clasificación de urgencia, Integración Notion/Sheets, Lectura inteligente OCR.
+                                </div>
+                            </div>
+                            
+                            <!-- Right: Zero-Friction Test Simulator -->
+                            <div class="panel-col panel-demo-area">
+                                <h4 class="panel-subtitle"><i data-lucide="rocket"></i> Pon a prueba la IA Lectora</h4>
+                                <p class="demo-instructions">Copia y pega un email largo de reclamación (o carga uno de nuestros ejemplos) para ver cómo la IA lo procesa instantáneamente:</p>
+                                
+                                <div class="document-simulator">
+                                    <textarea id="email-doc-input" class="doc-textarea" placeholder="Pega el correo o PDF aquí..."></textarea>
+                                    
+                                    <div class="doc-actions-row">
+                                        <button class="btn btn-secondary-outline" onclick="loadSampleEmail()">Cargar Email de Ejemplo</button>
+                                        <button class="btn btn-primary" onclick="simulateDocumentAnalysis()"><i data-lucide="eye"></i> Analizar Correo</button>
+                                    </div>
+
+                                    <!-- Analysis Result -->
+                                    <div class="analysis-result-card" id="analysis-result" style="display: none;">
+                                        <div class="analysis-loading">
+                                            <div class="loading-bar"></div>
+                                            <span>Leyendo y clasificando el contexto...</span>
+                                        </div>
+                                        <div class="analysis-content" style="display: none;">
+                                            <div class="analysis-badge-row">
+                                                <span class="badge badge-priority" id="res-priority"><i data-lucide="alert-triangle"></i> Reclamación Urgente</span>
+                                                <span class="badge badge-category" id="res-category">Servicio Técnico</span>
+                                            </div>
+                                            <div class="analysis-summary">
+                                                <strong>Resumen Ejecutivo:</strong>
+                                                <p id="res-summary">El cliente se queja de un retraso de 3 días en la reparación de fontanería y solicita una devolución parcial del importe pagado.</p>
+                                            </div>
+                                            <div class="analysis-draft">
+                                                <strong>Borrador de Respuesta Propuesto:</strong>
+                                                <div class="draft-text-box">
+                                                    <p id="res-draft">Estimado cliente, lamentamos sinceramente el retraso en el servicio. Hemos revisado su caso e incidencias y le confirmamos que procederemos con el reembolso del 20% solicitado de manera inmediata. Disculpe las molestias.</p>
+                                                    <button class="btn btn-copy" onclick="copyDraftText()"><i data-lucide="copy"></i> Copiar Borrador</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 4: Captación y Cualificación de Leads -->
+                <div class="service-card" id="service-4">
+                    <div class="service-card-main">
+                        <!-- Left: Visual Illustration -->
+                        <div class="service-visual">
+                            <div class="illustration-s4">
+                                <div class="radar-box-visual">
+                                    <div class="radar-circle">
+                                        <div class="radar-sweep"></div>
+                                        <div class="radar-blip blip-1"></div>
+                                        <div class="radar-blip blip-2 active"></div>
+                                    </div>
+                                    <div class="notification-bubble-lead">
+                                        <div class="notif-header">
+                                            <span class="notif-bell"><i data-lucide="bell"></i></span>
+                                            <strong>Lead VIP</strong>
+                                        </div>
+                                        <span>Interés: 9.5/10 - Presupuesto Alto</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Right: Content & Copy -->
+                        <div class="service-content">
+                            <div class="service-badge">Conversión Directa</div>
+                            <h3 class="service-title">4. Captación y Cualificación de Leads</h3>
+                            <p class="service-copy">Deja de perder oportunidades de venta. Identificamos qué contactos son rentables y avisamos a tu equipo antes de que se enfríen.</p>
+                            <button class="btn btn-expand" onclick="toggleService(4)">
+                                <span class="btn-text">Ver cómo funciona</span>
+                                <i data-lucide="chevron-down" class="btn-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Expandable Workspace Panel -->
+                    <div class="service-details-panel">
+                        <div class="panel-grid">
+                            <!-- Left: Video Mockup -->
+                            <div class="panel-col panel-video-area">
+                                <h4 class="panel-subtitle"><i data-lucide="play-circle"></i> Vídeo Explicativo: Mari Robot</h4>
+                                <div class="mock-video-player" onclick="playMockVideo(4)">
+                                    <div class="video-overlay" id="video-overlay-4">
+                                        <div class="play-btn"><i data-lucide="play"></i></div>
+                                        <p class="video-overlay-title">Mari Robot explica: Scoring de Leads automatizado</p>
+                                        <span class="video-duration">01:45</span>
+                                    </div>
+                                    <div class="video-content-simulation" id="video-sim-4">
+                                        <div class="video-storyboard">
+                                            <div class="storyboard-slide active" data-time="0">
+                                                <span class="slide-scene">Escena 1/3: Tráfico inútil</span>
+                                                <p class="slide-script">"¿Tus comerciales pierden el tiempo llamando a leads que solo querían curiosear? Eso pasa cuando tratas a todos los registros por igual."</p>
+                                            </div>
+                                            <div class="storyboard-slide" data-time="5">
+                                                <span class="slide-scene">Escena 2/3: Scoring Inteligente</span>
+                                                <p class="slide-script">"Nuestros formularios se conectan a un scoring por IA. Si alguien rellena el formulario con datos de una gran empresa y presupuesto alto, la IA lo cualifica de inmediato."</p>
+                                            </div>
+                                            <div class="storyboard-slide" data-time="10">
+                                                <span class="slide-scene">Escena 3/3: Alerta en Tiempo Real</span>
+                                                <p class="slide-script">"Instantáneamente, tu equipo recibe una notificación en Slack o Telegram: '¡Alerta de lead cualificado!'. Incluye su perfil completo y botón para llamarlo."</p>
+                                            </div>
+                                        </div>
+                                        <div class="video-controls">
+                                            <button class="video-btn-play"><i data-lucide="pause"></i></button>
+                                            <div class="video-progress-bar"><div class="video-progress-filled"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="video-script-footer">
+                                    <span class="script-tag">Temas clave:</span> Lead Scoring, Notificaciones en Slack/Telegram, CRM Sync.
+                                </div>
+                            </div>
+                            
+                            <!-- Right: Zero-Friction Test Simulator -->
+                            <div class="panel-col panel-demo-area">
+                                <h4 class="panel-subtitle"><i data-lucide="rocket"></i> Simulador de Captación (Rol Inverso)</h4>
+                                <p class="demo-instructions">Vas a jugar el papel del dueño del negocio. Rellena el formulario web de simulación y mira la alerta que recibe tu equipo comercial en su móvil:</p>
+                                
+                                <div class="lead-simulation-grid">
+                                    <!-- Form side -->
+                                    <div class="lead-form-box">
+                                        <span class="box-label"><i data-lucide="wpforms"></i> 1. Formulario del Lead</span>
+                                        <div class="form-group">
+                                            <label>Nombre:</label>
+                                            <input type="text" id="lead-name" placeholder="Ej: Andrés Iniesta" value="Andrés Iniesta">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Email o Telegram:</label>
+                                            <input type="text" id="lead-contact" placeholder="Ej: @andres8" value="@andres8">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Presupuesto Estimado:</label>
+                                            <select id="lead-budget">
+                                                <option value="bajo">Menos de 1.000€ (Curioso/Bajo)</option>
+                                                <option value="medio">Entre 1.000€ y 5.000€ (Normal)</option>
+                                                <option value="alto" selected>Más de 5.000€ (Cliente VIP)</option>
+                                            </select>
+                                        </div>
+                                        <button class="btn btn-primary btn-block" onclick="simulateLeadSubmission()">Enviar Formulario</button>
+                                    </div>
+                                    <!-- Alert side -->
+                                    <div class="lead-alert-box">
+                                        <span class="box-label"><i data-lucide="smartphone"></i> 2. Alerta Comercial (Tu Móvil)</span>
+                                        
+                                        <div class="alert-phone-screen">
+                                            <div class="phone-screen-header">
+                                                <span>Telegram Commercial Channel</span>
+                                            </div>
+                                            <div class="phone-screen-content" id="phone-screen-messages">
+                                                <p class="phone-placeholder-text">Envía el formulario de la izquierda para recibir la alerta instantánea en este panel...</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- Services Grid End -->
+
+            <!-- Giant Card: Contact & Custom Request -->
+            <div id="contacto" class="giant-request-card">
+                <div class="giant-card-glow"></div>
+                <div class="giant-card-content">
+                    <div class="giant-card-left">
+                        <div class="badge-custom-idea"><i data-lucide="lightbulb"></i> ¿Tienes una idea diferente?</div>
+                        <h2 class="giant-title">Pídenos lo que se te ocurra y te decimos si es posible.</h2>
+                        <p class="giant-subtitle">¿No encuentras la automatización perfecta entre los servicios base? Cuéntanos tu problema, tu cuello de botella o tu idea loca. Lo analizamos y te respondemos con viabilidad técnica en menos de 24 horas.</p>
+                        
+                        <div class="giant-perks">
+                            <div class="perk-item"><i data-lucide="check"></i> Análisis técnico gratuito</div>
+                            <div class="perk-item"><i data-lucide="check"></i> n8n / Make / APIs a medida</div>
+                            <div class="perk-item"><i data-lucide="check"></i> Sin compromiso</div>
+                        </div>
+                    </div>
+                    <div class="giant-card-right">
+                        <form id="custom-request-form" class="custom-form" onsubmit="submitCustomRequest(event)">
+                            <div class="form-group-custom">
+                                <label for="custom-idea">Describe tu idea o problema en pocas palabras:</label>
+                                <textarea id="custom-idea" required placeholder="Ej: Necesito que cuando un cliente firme un contrato en Signaturit, se cree automáticamente una carpeta en Google Drive y se le envíe un email de bienvenida..."></textarea>
+                            </div>
+                            <div class="form-group-custom">
+                                <label for="custom-contact">Tu WhatsApp o Telegram de contacto:</label>
+                                <input type="text" id="custom-contact" required placeholder="Ej: +34 600 000 000 o @miusuario">
+                            </div>
+                            <button type="submit" class="btn btn-giant-submit">Enviar Solicitud <i data-lucide="arrow-right"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="success-modal-card">
+            <div class="success-icon-animation">
+                <div class="check-icon-circle">
+                    <i data-lucide="check"></i>
+                </div>
+            </div>
+            <h3 class="modal-title">¡Solicitud Recibida!</h3>
+            <p class="modal-text">Mari Robot ya está analizando la viabilidad técnica de tu propuesta. Te contactaremos en menos de 24 horas a través del contacto provisto.</p>
+            <button class="btn btn-primary" onclick="closeModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <p>&copy; 2026 MARIRRODRIGA I.A. Todos los derechos reservados.</p>
+            <p class="footer-tagline">Construyendo el futuro de la automatización empresarial.</p>
+        </div>
+    </footer>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+    <script>
+        // Initialize lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
