@@ -8,7 +8,7 @@
 const N8N_WEBHOOKS = {
     asistenteVoz: '',      // Webhook para demo de voz interactiva
     asistenteTelegram: '', // Webhook para bot de Telegram interactivo
-    facturador: '',        // Webhook para generador automático de facturas
+    facturador: 'https://isman8nproyect.cloud/webhook/generar-factura-drive',        // Webhook para generador automático de facturas
     clasificadorDocs: '',  // Webhook para IA lectora de correos y PDFs
     cualificadorLeads: '', // Webhook para el simulador de leads
     solicitudCustom: ''    // Webhook para el formulario final "Pídenos lo que se te ocurra"
@@ -345,9 +345,23 @@ async function simulateInvoiceGeneration() {
             document.getElementById('inv-total').innerText = `${parseFloat(data.total).toFixed(2)} €`;
             document.getElementById('inv-num-id').innerText = `Nº FACTURA: ${data.numeroFactura || '#2026-N8N'}`;
             
-            // Botón de descarga con el PDF real generado por n8n
+            // Botón de descarga: soporte para URL de storage o Base64 directo
             const downloadBtn = successDiv.querySelector('.btn-download-pdf');
-            if (data.pdfUrl) {
+            if (data.pdfBase64) {
+                // Conversión de Base64 a Blob URL en el navegador del cliente
+                const binStr = atob(data.pdfBase64);
+                const len = binStr.length;
+                const arr = new Uint8Array(len);
+                for (let i = 0; i < len; i++) {
+                    arr[i] = binStr.charCodeAt(i);
+                }
+                const blob = new Blob([arr], { type: 'application/pdf' });
+                const blobUrl = URL.createObjectURL(blob);
+                
+                downloadBtn.setAttribute('href', blobUrl);
+                downloadBtn.setAttribute('download', `factura-${data.numeroFactura || 'automatizada'}.pdf`);
+                downloadBtn.removeAttribute('onclick');
+            } else if (data.pdfUrl) {
                 downloadBtn.setAttribute('href', data.pdfUrl);
                 downloadBtn.removeAttribute('onclick');
                 downloadBtn.setAttribute('target', '_blank');
