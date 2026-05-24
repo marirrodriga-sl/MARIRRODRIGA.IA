@@ -306,35 +306,25 @@
                                             <span>Procesando mensaje con n8n...</span>
                                         </div>
                                         <div class="result-success-invoice" style="display: none;">
-                                            <div class="success-header">
-                                                <i data-lucide="check-circle-2" class="icon-success"></i>
+                                            <div class="success-header" style="justify-content: center; text-align: center; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; display: flex; align-items: center;">
+                                                <div class="success-icon-glow" style="background: rgba(16, 185, 129, 0.1); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem; border: 1px solid rgba(16, 185, 129, 0.2);">
+                                                    <i data-lucide="file-check-2" style="width: 26px; height: 26px; color: #10B981;"></i>
+                                                </div>
                                                 <div>
-                                                    <strong>¡Factura Generada!</strong>
-                                                    <span class="subtext-success">Recibida en tu chat en 2.3 segundos.</span>
+                                                    <strong style="font-size: 1.2rem; color: var(--text-main); font-weight: 700; display: block;">¡Factura PDF Generada con Éxito!</strong>
+                                                    <span class="subtext-success" id="invoice-summary-text" style="display: block; margin-top: 0.35rem; font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">
+                                                        Tu factura está lista para visualizarse en formato PDF.
+                                                    </span>
                                                 </div>
                                             </div>
-                                            <!-- Rendered Invoice Mockup -->
-                                            <div class="invoice-rendered-card">
-                                                <div class="invoice-rendered-header">
-                                                    <div>
-                                                        <span class="inv-agency">MARIRRODRIGA I.A</span>
-                                                        <span class="inv-num" id="inv-num-id">Nº FACTURA: #2026-0842</span>
-                                                    </div>
-                                                    <div class="inv-date">Fecha: 24/05/2026</div>
-                                                </div>
-                                                <div class="invoice-rendered-body">
-                                                    <div class="inv-row"><span class="lbl">Cliente:</span> <span class="val" id="inv-client">Empresa X</span></div>
-                                                    <div class="inv-row"><span class="lbl">Concepto:</span> <span class="val" id="inv-concept">Consultoría de marketing</span></div>
-                                                    <hr>
-                                                    <div class="inv-row"><span class="lbl">Base Imponible:</span> <span class="val" id="inv-base">300.00 €</span></div>
-                                                    <div class="inv-row"><span class="lbl">IVA (21%):</span> <span class="val" id="inv-tax">63.00 €</span></div>
-                                                    <div class="inv-row total-row"><span class="lbl">Total Factura:</span> <span class="val" id="inv-total">363.00 €</span></div>
-                                                </div>
-                                                <div class="invoice-footer-stamp">
-                                                    <div class="stamp">EMITIDA CON VERIFACTU</div>
-                                                </div>
+                                            <div style="display: flex; flex-direction: column; align-items: center; gap: 0.8rem; width: 100%;">
+                                                <a class="btn btn-primary btn-view-pdf" id="btn-view-pdf-link" href="#" target="_blank" style="padding: 0.85rem 2rem; font-size: 0.95rem; box-shadow: 0 4px 20px rgba(124, 58, 237, 0.25); width: auto; max-width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; font-weight: bold; border-radius: 8px;">
+                                                    <i data-lucide="eye" style="width: 18px; height: 18px;"></i> Ver tu resultado (PDF)
+                                                </a>
+                                                <span style="font-size: 0.72rem; color: #94A3B8; text-align: center; display: block; max-width: 280px; line-height: 1.3;">
+                                                    * Se ha intentado abrir automáticamente. Si tu navegador ha bloqueado la pestaña, pulsa el botón de arriba.
+                                                </span>
                                             </div>
-                                            <a class="btn btn-download-pdf" href="#" onclick="alert('Descarga simulada con éxito del PDF de la factura.'); return false;"><i data-lucide="download"></i> Descargar PDF</a>
                                         </div>
                                     </div>
                                 </div>

@@ -337,18 +337,18 @@ async function simulateInvoiceGeneration() {
             loadingDiv.style.display = 'none';
             successDiv.style.display = 'block';
 
-            // Configurar campos desde la respuesta JSON de n8n
-            document.getElementById('inv-client').innerText = data.cliente || "Cliente n8n";
-            document.getElementById('inv-concept').innerText = data.concepto || "Servicio procesado";
-            document.getElementById('inv-base').innerText = `${parseFloat(data.base).toFixed(2)} €`;
-            document.getElementById('inv-tax').innerText = `${parseFloat(data.iva || data.base * 0.21).toFixed(2)} €`;
-            document.getElementById('inv-total').innerText = `${parseFloat(data.total).toFixed(2)} €`;
-            document.getElementById('inv-num-id').innerText = `Nº FACTURA: ${data.numeroFactura || '#2026-N8N'}`;
+            // Configurar resumen e intentar abrir PDF en una nueva pestaña
+            const client = data.cliente || "Cliente";
+            const total = parseFloat(data.total).toFixed(2);
+            const numero = data.numeroFactura || "#2026-N8N";
             
-            // Botón de descarga: soporte para URL de storage o Base64 directo
-            const downloadBtn = successDiv.querySelector('.btn-download-pdf');
+            document.getElementById('invoice-summary-text').innerHTML = 
+                `Factura <strong>${numero}</strong> para <strong>${client}</strong> por un total de <strong>${total} €</strong> generada con éxito.`;
+
+            // Botón de descarga/visualización
+            const viewBtn = document.getElementById('btn-view-pdf-link');
             if (data.pdfBase64) {
-                // Conversión de Base64 a Blob URL en el navegador del cliente
+                // Conversión de Base64 a Blob URL
                 const binStr = atob(data.pdfBase64);
                 const len = binStr.length;
                 const arr = new Uint8Array(len);
@@ -358,13 +358,15 @@ async function simulateInvoiceGeneration() {
                 const blob = new Blob([arr], { type: 'application/pdf' });
                 const blobUrl = URL.createObjectURL(blob);
                 
-                downloadBtn.setAttribute('href', blobUrl);
-                downloadBtn.setAttribute('download', `factura-${data.numeroFactura || 'automatizada'}.pdf`);
-                downloadBtn.removeAttribute('onclick');
+                viewBtn.setAttribute('href', blobUrl);
+                viewBtn.setAttribute('target', '_blank');
+                
+                // Abrir automáticamente en nueva pestaña
+                window.open(blobUrl, '_blank');
             } else if (data.pdfUrl) {
-                downloadBtn.setAttribute('href', data.pdfUrl);
-                downloadBtn.removeAttribute('onclick');
-                downloadBtn.setAttribute('target', '_blank');
+                viewBtn.setAttribute('href', data.pdfUrl);
+                viewBtn.setAttribute('target', '_blank');
+                window.open(data.pdfUrl, '_blank');
             }
         } catch (err) {
             console.error("Error al procesar factura con n8n:", err);
@@ -402,6 +404,7 @@ async function simulateInvoiceGeneration() {
             else if (inputText.toLowerCase().includes("pedro gómez")) client = "Pedro Gómez";
             else if (inputText.toLowerCase().includes("inmobiliaria")) client = "SL Inmobiliaria";
             else if (inputText.toLowerCase().includes("empresa x")) client = "Empresa X";
+            else if (inputText.toLowerCase().includes("maderas paco")) client = "Maderas Paco";
             else {
                 const clientMatch = inputText.match(/(?:a|para|de)\s+la\s+empresa\s+([A-Za-z0-9]+)/i);
                 if (clientMatch) client = clientMatch[1];
@@ -418,14 +421,152 @@ async function simulateInvoiceGeneration() {
             const vatRate = 0.21;
             const taxAmount = baseAmount * vatRate;
             const totalAmount = baseAmount + taxAmount;
+            const numFactura = `Nº #2026-${Math.floor(1000 + Math.random() * 9000)}`;
+            
+            const ahora = new Date();
+            const fecha = ahora.toLocaleDateString('es-ES');
+            const vencimiento = new Date(ahora.getTime() + 30 * 24 * 3600 * 1000).toLocaleDateString('es-ES');
 
-            // Renderizar factura
-            document.getElementById('inv-client').innerText = client;
-            document.getElementById('inv-concept').innerText = concept;
-            document.getElementById('inv-base').innerText = `${baseAmount.toFixed(2)} €`;
-            document.getElementById('inv-tax').innerText = `${taxAmount.toFixed(2)} €`;
-            document.getElementById('inv-total').innerText = `${totalAmount.toFixed(2)} €`;
-            document.getElementById('inv-num-id').innerText = `Nº FACTURA: #2026-${Math.floor(1000 + Math.random() * 9000)}`;
+            // Actualizar resumen de éxito
+            document.getElementById('invoice-summary-text').innerHTML = 
+                `Factura <strong>${numFactura}</strong> para <strong>${client}</strong> por un total de <strong>${totalAmount.toFixed(2)} €</strong> generada con éxito (Simulación Local).`;
+
+            // Configurar botón para abrir vista de impresión HTML como simulación de PDF
+            const viewBtn = document.getElementById('btn-view-pdf-link');
+            viewBtn.setAttribute('href', '#');
+            viewBtn.removeAttribute('target');
+            
+            const openPrintWindow = () => {
+                const printWindow = window.open('', '_blank');
+                if (!printWindow) return;
+                
+                printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Factura ${numFactura} - MARIRRODRIGA I.A</title>
+                    <style>
+                        body { font-family: 'Arial', sans-serif; color: #1E1B4B; margin: 40px; background-color: #ffffff; line-height: 1.5; }
+                        .header { display: flex; justify-content: space-between; border-bottom: 2px solid #6D28D9; padding-bottom: 20px; margin-bottom: 30px; }
+                        .brand { font-size: 24px; font-weight: bold; color: #6D28D9; }
+                        .invoice-title { font-size: 28px; font-weight: bold; color: #1E1B4B; text-align: right; }
+                        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px; }
+                        .box { padding: 15px; border-radius: 8px; font-size: 14px; }
+                        .box-client { background-color: #F5F3FF; border-left: 4px solid #6D28D9; }
+                        .box-payment { background-color: #FAFAFC; border-left: 4px solid #475569; }
+                        .box-title { font-weight: bold; font-size: 11px; color: #6D28D9; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+                        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; margin-top: 20px; }
+                        th { background-color: #6D28D9; color: white; padding: 12px; text-align: left; font-size: 13px; font-weight: bold; }
+                        td { padding: 12px; border-bottom: 1px solid #E2E8F0; font-size: 13px; color: #475569; }
+                        tr:nth-child(even) td { background-color: #FAFAFC; }
+                        .totals-table { width: 280px; margin-left: auto; border-collapse: collapse; margin-top: 20px; }
+                        .totals-table td { padding: 8px 12px; border-bottom: 1px solid #E2E8F0; font-size: 13px; }
+                        .totals-table tr.total-row td { background-color: #EDE9FE; font-weight: bold; color: #6D28D9; font-size: 15px; border-bottom: 2px solid #6D28D9; }
+                        .footer { margin-top: 60px; text-align: center; font-size: 12px; color: #94A3B8; border-top: 1px solid #E2E8F0; padding-top: 20px; }
+                        .print-btn-container { text-align: right; margin-bottom: 20px; }
+                        .print-btn { background-color: #6D28D9; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s; font-size: 13px; }
+                        .print-btn:hover { background-color: #4C1D95; }
+                        @media print {
+                            .print-btn-container { display: none; }
+                            body { margin: 0; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="print-btn-container">
+                        <button class="print-btn" onclick="window.print()">Imprimir o Guardar como PDF</button>
+                    </div>
+                    <div class="header">
+                        <div>
+                            <div class="brand">MARIRRODRIGA I.A</div>
+                            <div style="font-size: 11px; color: #475569; margin-top: 5px; line-height: 1.4;">
+                                NIF: B-82914109<br>
+                                Calle de la Inteligencia, 42, Planta 3<br>
+                                28001 Madrid, España<br>
+                                contacto@marirrodriga.ia | www.marirrodriga.ia
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="invoice-title">FACTURA</div>
+                            <div style="font-size: 12px; color: #1E1B4B; margin-top: 10px; line-height: 1.4;">
+                                <strong>Número de Factura:</strong> ${numFactura.replace('Nº ', '')}<br>
+                                <strong>Fecha de Emisión:</strong> ${fecha}<br>
+                                <strong>Fecha de Vencimiento:</strong> ${vencimiento}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid">
+                        <div class="box box-client">
+                            <div class="box-title">Facturado a:</div>
+                            <strong>${client}</strong><br>
+                            CIF/NIF: B-99887766<br>
+                            Dirección: Calle Falsa, 123<br>
+                            Localidad: Madrid, 28002<br>
+                            Email: cliente@contacto.com
+                        </div>
+                        <div class="box box-payment">
+                            <div class="box-title">Detalles de Pago:</div>
+                            <strong>Forma de Pago:</strong> Transferencia bancaria<br>
+                            <strong>Titular:</strong> MARIRRODRIGA I.A SL<br>
+                            <strong>Banco:</strong> Banco Central Premium<br>
+                            <strong>IBAN:</strong> ES21 1234 5678 9012 3456 7890
+                        </div>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Descripción del Servicio / Concepto</th>
+                                <th style="text-align: right; width: 60px;">Cant.</th>
+                                <th style="text-align: right; width: 120px;">Precio Unit.</th>
+                                <th style="text-align: right; width: 120px;">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong>${concept}</strong><br>
+                                    <span style="font-size: 11px; color: #64748B;">Desarrollo de integraciones e inteligencia artificial a medida para optimización operativa.</span>
+                                </td>
+                                <td style="text-align: right;">1</td>
+                                <td style="text-align: right;">${baseAmount.toFixed(2)} €</td>
+                                <td style="text-align: right;">${baseAmount.toFixed(2)} €</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <table class="totals-table">
+                        <tr>
+                            <td style="text-align: right; color: #475569; border-bottom: 1px solid #E2E8F0;">Base Imponible:</td>
+                            <td style="text-align: right; font-weight: 500; border-bottom: 1px solid #E2E8F0;">${baseAmount.toFixed(2)} €</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: right; color: #475569; border-bottom: 1px solid #E2E8F0;">IVA (21%):</td>
+                            <td style="text-align: right; font-weight: 500; border-bottom: 1px solid #E2E8F0;">${taxAmount.toFixed(2)} €</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td style="text-align: right; border-bottom: none;">TOTAL FACTURA:</td>
+                            <td style="text-align: right; border-bottom: none;">${totalAmount.toFixed(2)} €</td>
+                        </tr>
+                    </table>
+
+                    <div class="footer">
+                        <em>Esta factura se ha generado automáticamente a través de la IA de MARIRRODRIGA I.A.</em><br>
+                        <strong style="color: #6D28D9; display: block; margin-top: 10px; font-size: 13px;">¡Gracias por confiar en nosotros!</strong>
+                    </div>
+                </body>
+                </html>
+                `);
+                printWindow.document.close();
+            };
+            
+            viewBtn.onclick = (e) => {
+                e.preventDefault();
+                openPrintWindow();
+            };
+            
+            // Auto-abrir simulación
+            openPrintWindow();
 
         }, 1800);
     }
