@@ -289,12 +289,17 @@
                                 <div class="invoice-simulator" style="width: 100%;">
                                     <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.8rem; line-height: 1.45; display: flex; align-items: flex-start; gap: 0.4rem;">
                                         <i data-lucide="info" style="width: 16px; height: 16px; color: var(--primary); flex-shrink: 0; margin-top: 2px;"></i>
-                                        <span>Escribe en lenguaje natural qué servicio has prestado, a qué cliente y por cuánto. Nuestra IA extraerá los datos, los estructurará y abrirá tu factura PDF oficial al instante.</span>
+                                        <span>Ecribe en lenguaje natural qué servicio has prestado, a qué cliente y por cuánto. La IA rellenará la plantilla y abrirá tu factura PDF al instante.</span>
                                     </p>
-                                    <div class="sim-input-row" style="margin-bottom: 0.5rem; display: flex; gap: 0.5rem;">
-                                        <input type="text" id="invoice-text-input" placeholder="Ej: Consultoría de marketing a la empresa Maderas Paco por 500€" value="" style="padding: 1rem 1.25rem; font-size: 0.95rem; border-radius: 8px; flex-grow: 1; border: 1px solid var(--border-color); color: var(--text-main); background-color: var(--bg-secondary); transition: var(--transition);">
-                                        <button class="btn btn-primary" onclick="simulateInvoiceGeneration()" style="padding: 1rem 1.5rem; border-radius: 8px; font-weight: bold; display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;"><i data-lucide="sparkles"></i> Generar con IA</button>
+                                    
+                                    <!-- Prompt Box Container -->
+                                    <div class="sim-input-box" style="border: 1px solid var(--border-color); border-radius: 12px; background-color: var(--bg-secondary); padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.8rem; transition: var(--transition); width: 100%; box-sizing: border-box;">
+                                        <textarea id="invoice-text-input" placeholder="Escribe aquí tu petición (Ej: Consultoría de marketing a la empresa Maderas Paco por 500€)" style="width: 100%; border: none; background: transparent; outline: none; font-family: var(--font-body); font-size: 0.95rem; color: var(--text-main); resize: none; min-height: 70px; padding: 0.25rem; box-sizing: border-box; line-height: 1.5;" rows="3"></textarea>
+                                        <div style="display: flex; justify-content: flex-end; align-items: center;">
+                                            <button class="btn btn-primary" onclick="simulateInvoiceGeneration()" style="padding: 0.65rem 1.25rem; border-radius: 8px; font-weight: bold; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem;"><i data-lucide="sparkles"></i> Generar con IA</button>
+                                        </div>
                                     </div>
+
                                     <div class="quick-examples" style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
                                         <span class="example-label" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">O prueba con:</span>
                                         <button class="badge-example" onclick="setInvoiceInput('Ayer di una consultoría de marketing a la empresa Maderas Paco por 500€')">Consultoría 500€</button>
@@ -308,6 +313,13 @@
                                             <div class="spinner"></div>
                                             <span>Procesando mensaje con n8n...</span>
                                         </div>
+                                        
+                                        <!-- Error Container -->
+                                        <div class="result-error-invoice" style="display: none; color: #EF4444; font-size: 0.85rem; text-align: center; padding: 0.5rem; align-items: center; justify-content: center; gap: 0.5rem; line-height: 1.4;">
+                                            <i data-lucide="alert-circle" style="width: 20px; height: 20px; flex-shrink: 0; color: #EF4444;"></i>
+                                            <span id="invoice-error-text">Error al procesar la factura.</span>
+                                        </div>
+
                                         <div class="result-success-invoice" style="display: none;">
                                             <div class="success-header" style="justify-content: center; text-align: center; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; display: flex; align-items: center;">
                                                 <div class="success-icon-glow" style="background: rgba(16, 185, 129, 0.1); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem; border: 1px solid rgba(16, 185, 129, 0.2);">

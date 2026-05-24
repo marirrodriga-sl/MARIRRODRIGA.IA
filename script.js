@@ -313,16 +313,23 @@ function setInvoiceInput(text) {
 }
 
 async function simulateInvoiceGeneration() {
-    const inputText = document.getElementById('invoice-text-input').value.trim();
-    if (!inputText) return;
+    let inputText = document.getElementById('invoice-text-input').value.trim();
+    
+    // Si el usuario no ha escrito nada, usamos el ejemplo de prueba por defecto
+    if (!inputText) {
+        inputText = "Ayer di una consultoría de marketing a la empresa Maderas Paco por 500€";
+        document.getElementById('invoice-text-input').value = inputText;
+    }
 
     const resultBox = document.getElementById('invoice-result');
     const loadingDiv = resultBox.querySelector('.result-processing');
     const successDiv = resultBox.querySelector('.result-success-invoice');
+    const errorDiv = resultBox.querySelector('.result-error-invoice');
 
     resultBox.style.display = 'block';
     loadingDiv.style.display = 'flex';
     successDiv.style.display = 'none';
+    if (errorDiv) errorDiv.style.display = 'none';
 
     // Conexión n8n Webhook o Simulación Local
     if (N8N_WEBHOOKS.facturador) {
@@ -371,12 +378,17 @@ async function simulateInvoiceGeneration() {
         } catch (err) {
             console.error("Error al procesar factura con n8n:", err);
             loadingDiv.style.display = 'none';
-            resultBox.innerHTML = `
-                <div style="color: #EF4444; font-size: 0.85rem; text-align: center; padding: 1rem;">
-                    <i data-lucide="alert-circle" style="width: 20px; height: 20px; vertical-align: middle;"></i>
-                    Error de conexión con el flujo de n8n de Facturación. Verifica tu URL de Webhook.
-                </div>
-            `;
+            if (errorDiv) {
+                errorDiv.style.display = 'flex';
+                document.getElementById('invoice-error-text').innerText = "Error de conexión con el flujo de n8n de Facturación. Verifica tu URL de Webhook.";
+            } else {
+                resultBox.innerHTML = `
+                    <div style="color: #EF4444; font-size: 0.85rem; text-align: center; padding: 1rem;">
+                        <i data-lucide="alert-circle" style="width: 20px; height: 20px; vertical-align: middle;"></i>
+                        Error de conexión con el flujo de n8n de Facturación. Verifica tu URL de Webhook.
+                    </div>
+                `;
+            }
             lucide.createIcons();
         }
     } else {
