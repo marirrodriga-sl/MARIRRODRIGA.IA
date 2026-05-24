@@ -286,15 +286,18 @@
                             <!-- Right: Zero-Friction Test Simulator -->
                             <div class="panel-col panel-demo-area">
                                 <h4 class="panel-subtitle"><i data-lucide="rocket"></i> Pruébalo Gratis en Tiempo Real</h4>
-                                <p class="demo-instructions">Escribe lo que has vendido en la caja de abajo y mira cómo el workflow extrae los datos y simula la factura:</p>
-                                
-                                <div class="invoice-simulator">
-                                    <div class="sim-input-row">
-                                        <input type="text" id="invoice-text-input" placeholder="Ej: He dado una consultoría de marketing a la empresa X por 300€ más IVA" value="Ayer di una consultoría de marketing a la empresa X por 300€">
-                                        <button class="btn btn-primary" onclick="simulateInvoiceGeneration()"><i data-lucide="refresh-cw"></i> Generar</button>
+                                <div class="invoice-simulator" style="width: 100%;">
+                                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.8rem; line-height: 1.45; display: flex; align-items: flex-start; gap: 0.4rem;">
+                                        <i data-lucide="info" style="width: 16px; height: 16px; color: var(--primary); flex-shrink: 0; margin-top: 2px;"></i>
+                                        <span>Escribe en lenguaje natural qué servicio has prestado, a qué cliente y por cuánto. Nuestra IA extraerá los datos, los estructurará y abrirá tu factura PDF oficial al instante.</span>
+                                    </p>
+                                    <div class="sim-input-row" style="margin-bottom: 0.5rem; display: flex; gap: 0.5rem;">
+                                        <input type="text" id="invoice-text-input" placeholder="Ej: Consultoría de marketing a la empresa Maderas Paco por 500€" value="" style="padding: 1rem 1.25rem; font-size: 0.95rem; border-radius: 8px; flex-grow: 1; border: 1px solid var(--border-color); color: var(--text-main); background-color: var(--bg-secondary); transition: var(--transition);">
+                                        <button class="btn btn-primary" onclick="simulateInvoiceGeneration()" style="padding: 1rem 1.5rem; border-radius: 8px; font-weight: bold; display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;"><i data-lucide="sparkles"></i> Generar con IA</button>
                                     </div>
-                                    <div class="quick-examples">
-                                        <span class="example-label">Prueba con:</span>
+                                    <div class="quick-examples" style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                                        <span class="example-label" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">O prueba con:</span>
+                                        <button class="badge-example" onclick="setInvoiceInput('Ayer di una consultoría de marketing a la empresa Maderas Paco por 500€')">Consultoría 500€</button>
                                         <button class="badge-example" onclick="setInvoiceInput('Reparación eléctrica a Pedro Gómez por 85€')">Reparación 85€</button>
                                         <button class="badge-example" onclick="setInvoiceInput('Desarrollo web de Landing Page a SL Inmobiliaria por 1200€ más IVA')">Web 1200€ + IVA</button>
                                     </div>
