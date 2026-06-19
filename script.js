@@ -5,6 +5,12 @@
 // --- CONFIGURACIÓN DE AGENTES Y WEBHOOKS DE n8n ---
 // Si dejas las URLs vacías, el sistema utilizará la simulación local (mockup).
 // Cuando crees tus flujos en n8n, introduce aquí las URLs de producción correspondientes.
+//
+// SEGURIDAD: cualquier URL puesta aquí es PÚBLICA (visible en el código fuente y en la
+// pestaña "Red" del navegador). No es posible ocultarla en un sitio estático. Para evitar
+// abuso del webhook, protégelo en n8n con: validación de cabecera/token secreto, restricción
+// por dominio de origen (CORS), rate limiting, o llamándolo a través de un proxy backend
+// propio en lugar de exponer la URL directa de n8n.
 const N8N_WEBHOOKS = {
     asistenteVoz: '',      // Webhook para demo de voz interactiva
     asistenteTelegram: '', // Webhook para bot de Telegram interactivo
@@ -13,6 +19,16 @@ const N8N_WEBHOOKS = {
     cualificadorLeads: '', // Webhook para el simulador de leads
     solicitudCustom: ''    // Webhook para el formulario final "Pídenos lo que se te ocurra"
 };
+
+// Escapa texto para insertarlo de forma segura dentro de HTML (previene XSS)
+function escapeHtml(value) {
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
 
 // 1. Toggle Service Expanders
 function toggleService(id) {
@@ -345,11 +361,11 @@ async function simulateInvoiceGeneration() {
             successDiv.style.display = 'block';
 
             // Configurar resumen e intentar abrir PDF en una nueva pestaña
-            const client = data.cliente || "Cliente";
+            const client = escapeHtml(data.cliente || "Cliente");
             const total = parseFloat(data.total).toFixed(2);
-            const numero = data.numeroFactura || "#2026-N8N";
-            
-            document.getElementById('invoice-summary-text').innerHTML = 
+            const numero = escapeHtml(data.numeroFactura || "#2026-N8N");
+
+            document.getElementById('invoice-summary-text').innerHTML =
                 `Factura <strong>${numero}</strong> para <strong>${client}</strong> por un total de <strong>${total} €</strong> generada con éxito.`;
 
             // Botón de descarga/visualización
@@ -721,23 +737,27 @@ async function simulateLeadSubmission() {
             const data = await response.json();
 
             // Renderizado en móvil del resultado devuelto por n8n
+            const safeName = escapeHtml(name);
+            const safeContact = escapeHtml(contact);
             screenMsgContainer.innerHTML = `
                 <div class="phone-lead-bubble ${data.isVip ? 'vip' : ''}">
                     <div class="phone-lead-header ${data.isVip ? 'vip' : ''}">
-                        <strong>${data.badgeText || '🔔 NUEVO LEAD'}</strong>
-                        <span>Score: ${data.interestScore || '7/10'}</span>
+                        <strong>${escapeHtml(data.badgeText || '🔔 NUEVO LEAD')}</strong>
+                        <span>Score: ${escapeHtml(data.interestScore || '7/10')}</span>
                     </div>
                     <div class="phone-lead-body">
-                        <strong>Nombre:</strong> ${name}<br>
-                        <strong>Contacto:</strong> ${contact}<br>
-                        <strong>Presupuesto:</strong> ${data.budgetLabel || budget}<br>
+                        <strong>Nombre:</strong> ${safeName}<br>
+                        <strong>Contacto:</strong> ${safeContact}<br>
+                        <strong>Presupuesto:</strong> ${escapeHtml(data.budgetLabel || budget)}<br>
                     </div>
-                    <span style="font-size: 0.68rem; color: #94A3B8; font-style: italic;">"${data.profileDesc || 'Perfil de lead analizado por n8n.'}"</span>
-                    <button class="btn-phone-call" onclick="alert('Llamando al lead ${name}...')">
+                    <span style="font-size: 0.68rem; color: #94A3B8; font-style: italic;">"${escapeHtml(data.profileDesc || 'Perfil de lead analizado por n8n.')}"</span>
+                    <button class="btn-phone-call">
                         <i data-lucide="phone"></i> Llamar de inmediato
                     </button>
                 </div>
             `;
+            const callBtnN8n = screenMsgContainer.querySelector('.btn-phone-call');
+            if (callBtnN8n) callBtnN8n.addEventListener('click', () => alert(`Llamando al lead ${name}...`));
             lucide.createIcons();
         } catch (err) {
             console.error("Error al cualificar lead con n8n:", err);
@@ -777,16 +797,18 @@ async function simulateLeadSubmission() {
                         <span>Score: ${interestScore}</span>
                     </div>
                     <div class="phone-lead-body">
-                        <strong>Nombre:</strong> ${name}<br>
-                        <strong>Contacto:</strong> ${contact}<br>
+                        <strong>Nombre:</strong> ${escapeHtml(name)}<br>
+                        <strong>Contacto:</strong> ${escapeHtml(contact)}<br>
                         <strong>Presupuesto:</strong> ${budget === 'alto' ? '> 5.000€' : budget === 'medio' ? '1.000€ - 5.000€' : '< 1.000€'}<br>
                     </div>
                     <span style="font-size: 0.68rem; color: #94A3B8; font-style: italic;">"${profileDesc}"</span>
-                    <button class="btn-phone-call" onclick="alert('Llamando al lead ${name}...')">
+                    <button class="btn-phone-call">
                         <i data-lucide="phone"></i> Llamar de inmediato
                     </button>
                 </div>
             `;
+            const callBtnLocal = screenMsgContainer.querySelector('.btn-phone-call');
+            if (callBtnLocal) callBtnLocal.addEventListener('click', () => alert(`Llamando al lead ${name}...`));
             lucide.createIcons();
         }, 1500);
     }

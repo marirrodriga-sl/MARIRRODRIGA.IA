@@ -5,14 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catálogo de Soluciones IA | MARIRRODRIGA I.A</title>
     <meta name="description" content="Catálogo de automatizaciones y agentes inteligentes para optimizar la operativa de tu negocio. MARIRRODRIGA I.A">
+    <meta name="theme-color" content="#7C3AED">
+    <!-- TODO: reemplazar el dominio por el real de producción -->
+    <link rel="canonical" href="https://www.marirrodriga.com/">
+    <!-- Open Graph / Redes sociales -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="MARIRRODRIGA I.A">
+    <meta property="og:title" content="Catálogo de Soluciones IA | MARIRRODRIGA I.A">
+    <meta property="og:description" content="Automatiza tu negocio y libera tu tiempo: agentes IA, facturación automática, clasificación documental y cualificación de leads.">
+    <meta property="og:url" content="https://www.marirrodriga.com/">
+    <!-- TODO: añadir og-image.png (1200x630) y referenciarla aquí -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Catálogo de Soluciones IA | MARIRRODRIGA I.A">
+    <meta name="twitter:description" content="Automatiza tu negocio y libera tu tiempo con agentes y workflows de IA a medida.">
+    <!-- Favicon SVG inline (marca) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237C3AED'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='18' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
     <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- CSS stylesheet -->
     <link rel="stylesheet" href="style.css">
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Lucide Icons CDN (versión fijada para evitar cambios inesperados) -->
+    <script defer src="https://unpkg.com/lucide@1.21.0"></script>
 </head>
 <body>
 
@@ -44,7 +60,7 @@
             <h1 class="hero-title">Automatiza tu negocio.<br><span class="violet-gradient-text">Libera tu tiempo.</span></h1>
             <p class="hero-subtitle">Bocetos funcionales y servicios base diseñados para eliminar tareas repetitivas mediante Inteligencia Artificial y workflows eficientes.</p>
             <div class="hero-arrows">
-                <a href="#catalogo" class="scroll-down-btn"><i data-lucide="chevron-down"></i></a>
+                <a href="#catalogo" class="scroll-down-btn" aria-label="Bajar a los servicios"><i data-lucide="chevron-down" aria-hidden="true"></i></a>
             </div>
         </div>
     </section>
@@ -135,7 +151,7 @@
                                             </div>
                                         </div>
                                         <div class="video-controls">
-                                            <button class="video-btn-play"><i data-lucide="pause"></i></button>
+                                            <button class="video-btn-play" aria-label="Reproducir o pausar el vídeo"><i data-lucide="pause" aria-hidden="true"></i></button>
                                             <div class="video-progress-bar"><div class="video-progress-filled"></div></div>
                                         </div>
                                     </div>
@@ -273,7 +289,7 @@
                                             </div>
                                         </div>
                                         <div class="video-controls">
-                                            <button class="video-btn-play"><i data-lucide="pause"></i></button>
+                                            <button class="video-btn-play" aria-label="Reproducir o pausar el vídeo"><i data-lucide="pause" aria-hidden="true"></i></button>
                                             <div class="video-progress-bar"><div class="video-progress-filled"></div></div>
                                         </div>
                                     </div>
@@ -287,21 +303,21 @@
                             <div class="panel-col panel-demo-area">
                                 <h4 class="panel-subtitle"><i data-lucide="rocket"></i> Pruébalo Gratis en Tiempo Real</h4>
                                 <div class="invoice-simulator" style="width: 100%;">
-                                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.8rem; line-height: 1.45; display: flex; align-items: flex-start; gap: 0.4rem;">
-                                        <i data-lucide="info" style="width: 16px; height: 16px; color: var(--primary); flex-shrink: 0; margin-top: 2px;"></i>
-                                        <span>Ecribe en lenguaje natural qué servicio has prestado, a qué cliente y por cuánto. La IA rellenará la plantilla y abrirá tu factura PDF al instante.</span>
+                                    <p class="sim-help">
+                                        <i data-lucide="info" class="sim-help-icon" aria-hidden="true"></i>
+                                        <span>Escribe en lenguaje natural qué servicio has prestado, a qué cliente y por cuánto. La IA rellenará la plantilla y abrirá tu factura PDF al instante.</span>
                                     </p>
-                                    
+
                                     <!-- Prompt Box Container -->
-                                    <div class="sim-input-box" style="border: 1px solid var(--border-color); border-radius: 12px; background-color: var(--bg-secondary); padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.8rem; transition: var(--transition); width: 100%; box-sizing: border-box;">
-                                        <textarea id="invoice-text-input" placeholder="Escribe aquí tu petición (Ej: Consultoría de marketing a la empresa Maderas Paco por 500€)" style="width: 100%; border: none; background: transparent; outline: none; font-family: var(--font-body); font-size: 0.95rem; color: var(--text-main); resize: none; min-height: 70px; padding: 0.25rem; box-sizing: border-box; line-height: 1.5;" rows="3"></textarea>
-                                        <div style="display: flex; justify-content: flex-end; align-items: center;">
-                                            <button class="btn btn-primary" onclick="simulateInvoiceGeneration()" style="padding: 0.65rem 1.25rem; border-radius: 8px; font-weight: bold; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem;"><i data-lucide="sparkles"></i> Generar con IA</button>
+                                    <div class="sim-input-box">
+                                        <textarea id="invoice-text-input" placeholder="Escribe aquí tu petición (Ej: Consultoría de marketing a la empresa Maderas Paco por 500€)" rows="3"></textarea>
+                                        <div class="sim-input-actions">
+                                            <button class="btn btn-primary btn-sim-generate" onclick="simulateInvoiceGeneration()"><i data-lucide="sparkles" aria-hidden="true"></i> Generar con IA</button>
                                         </div>
                                     </div>
 
-                                    <div class="quick-examples" style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-                                        <span class="example-label" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">O prueba con:</span>
+                                    <div class="quick-examples">
+                                        <span class="example-label">O prueba con:</span>
                                         <button class="badge-example" onclick="setInvoiceInput('Ayer di una consultoría de marketing a la empresa Maderas Paco por 500€')">Consultoría 500€</button>
                                         <button class="badge-example" onclick="setInvoiceInput('Reparación eléctrica a Pedro Gómez por 85€')">Reparación 85€</button>
                                         <button class="badge-example" onclick="setInvoiceInput('Desarrollo web de Landing Page a SL Inmobiliaria por 1200€ más IVA')">Web 1200€ + IVA</button>
@@ -315,28 +331,28 @@
                                         </div>
                                         
                                         <!-- Error Container -->
-                                        <div class="result-error-invoice" style="display: none; color: #EF4444; font-size: 0.85rem; text-align: center; padding: 0.5rem; align-items: center; justify-content: center; gap: 0.5rem; line-height: 1.4;">
-                                            <i data-lucide="alert-circle" style="width: 20px; height: 20px; flex-shrink: 0; color: #EF4444;"></i>
+                                        <div class="result-error-invoice" style="display: none;">
+                                            <i data-lucide="alert-circle" class="result-error-icon" aria-hidden="true"></i>
                                             <span id="invoice-error-text">Error al procesar la factura.</span>
                                         </div>
 
                                         <div class="result-success-invoice" style="display: none;">
-                                            <div class="success-header" style="justify-content: center; text-align: center; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; display: flex; align-items: center;">
-                                                <div class="success-icon-glow" style="background: rgba(16, 185, 129, 0.1); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem; border: 1px solid rgba(16, 185, 129, 0.2);">
-                                                    <i data-lucide="file-check-2" style="width: 26px; height: 26px; color: #10B981;"></i>
+                                            <div class="success-header success-header--centered">
+                                                <div class="success-icon-glow">
+                                                    <i data-lucide="file-check-2" class="success-icon" aria-hidden="true"></i>
                                                 </div>
                                                 <div>
-                                                    <strong style="font-size: 1.2rem; color: var(--text-main); font-weight: 700; display: block;">¡Factura PDF Generada con Éxito!</strong>
-                                                    <span class="subtext-success" id="invoice-summary-text" style="display: block; margin-top: 0.35rem; font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">
+                                                    <strong class="success-title">¡Factura PDF Generada con Éxito!</strong>
+                                                    <span class="subtext-success" id="invoice-summary-text">
                                                         Tu factura está lista para visualizarse en formato PDF.
                                                     </span>
                                                 </div>
                                             </div>
-                                            <div style="display: flex; flex-direction: column; align-items: center; gap: 0.8rem; width: 100%;">
-                                                <a class="btn btn-primary btn-view-pdf" id="btn-view-pdf-link" href="#" target="_blank" style="padding: 0.85rem 2rem; font-size: 0.95rem; box-shadow: 0 4px 20px rgba(124, 58, 237, 0.25); width: auto; max-width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; font-weight: bold; border-radius: 8px;">
-                                                    <i data-lucide="eye" style="width: 18px; height: 18px;"></i> Ver tu resultado (PDF)
+                                            <div class="success-actions">
+                                                <a class="btn btn-primary btn-view-pdf" id="btn-view-pdf-link" href="#" target="_blank">
+                                                    <i data-lucide="eye" class="btn-view-pdf-icon" aria-hidden="true"></i> Ver tu resultado (PDF)
                                                 </a>
-                                                <span style="font-size: 0.72rem; color: #94A3B8; text-align: center; display: block; max-width: 280px; line-height: 1.3;">
+                                                <span class="success-note">
                                                     * Se ha intentado abrir automáticamente. Si tu navegador ha bloqueado la pestaña, pulsa el botón de arriba.
                                                 </span>
                                             </div>
@@ -409,7 +425,7 @@
                                             </div>
                                         </div>
                                         <div class="video-controls">
-                                            <button class="video-btn-play"><i data-lucide="pause"></i></button>
+                                            <button class="video-btn-play" aria-label="Reproducir o pausar el vídeo"><i data-lucide="pause" aria-hidden="true"></i></button>
                                             <div class="video-progress-bar"><div class="video-progress-filled"></div></div>
                                         </div>
                                     </div>
@@ -524,7 +540,7 @@
                                             </div>
                                         </div>
                                         <div class="video-controls">
-                                            <button class="video-btn-play"><i data-lucide="pause"></i></button>
+                                            <button class="video-btn-play" aria-label="Reproducir o pausar el vídeo"><i data-lucide="pause" aria-hidden="true"></i></button>
                                             <div class="video-progress-bar"><div class="video-progress-filled"></div></div>
                                         </div>
                                     </div>
@@ -542,17 +558,17 @@
                                 <div class="lead-simulation-grid">
                                     <!-- Form side -->
                                     <div class="lead-form-box">
-                                        <span class="box-label"><i data-lucide="wpforms"></i> 1. Formulario del Lead</span>
+                                        <span class="box-label"><i data-lucide="clipboard-list" aria-hidden="true"></i> 1. Formulario del Lead</span>
                                         <div class="form-group">
-                                            <label>Nombre:</label>
+                                            <label for="lead-name">Nombre:</label>
                                             <input type="text" id="lead-name" placeholder="Ej: Andrés Iniesta" value="Andrés Iniesta">
                                         </div>
                                         <div class="form-group">
-                                            <label>Email o Telegram:</label>
+                                            <label for="lead-contact">Email o Telegram:</label>
                                             <input type="text" id="lead-contact" placeholder="Ej: @andres8" value="@andres8">
                                         </div>
                                         <div class="form-group">
-                                            <label>Presupuesto Estimado:</label>
+                                            <label for="lead-budget">Presupuesto Estimado:</label>
                                             <select id="lead-budget">
                                                 <option value="bajo">Menos de 1.000€ (Curioso/Bajo)</option>
                                                 <option value="medio">Entre 1.000€ y 5.000€ (Normal)</option>
@@ -639,10 +655,10 @@
     </footer>
 
     <!-- Script File -->
-    <script src="script.js"></script>
+    <script defer src="script.js"></script>
     <script>
-        // Initialize lucide icons
-        lucide.createIcons();
+        // Initialize lucide icons once the deferred CDN script has loaded
+        window.addEventListener('DOMContentLoaded', () => lucide.createIcons());
     </script>
 </body>
 </html>
